@@ -1,0 +1,113 @@
+[
+  {
+    "id": "company_name",
+    "question": "What is your company or software publisher name?",
+    "key": "company_name",
+    "type": "text",
+    "required": true,
+    "placeholder": "e.g. Acme Technologies Inc.",
+    "section_map": ["introduction", "contact"]
+  },
+  {
+    "id": "software_name",
+    "question": "What is the name of your software or application?",
+    "key": "software_name",
+    "type": "text",
+    "required": true,
+    "placeholder": "e.g. Acme Dashboard Pro",
+    "section_map": ["introduction", "license_grant"]
+  },
+  {
+    "id": "software_type",
+    "question": "What type of software is this?",
+    "key": "software_type",
+    "type": "select",
+    "required": true,
+    "options": [
+      "Desktop application (Windows/Mac/Linux)",
+      "Mobile application (iOS/Android)",
+      "Web application / SaaS",
+      "SDK / Developer library",
+      "Game",
+      "Browser extension",
+      "Firmware / Embedded software"
+    ],
+    "section_map": ["introduction", "license_grant"]
+  },
+  {
+    "id": "license_type",
+    "question": "What type of license are you granting?",
+    "key": "license_type",
+    "type": "select",
+    "required": true,
+    "options": [
+      "Single-user personal license",
+      "Multi-user organizational license",
+      "Subscription license (SaaS)",
+      "Perpetual license (one-time purchase)",
+      "Freemium (free tier + paid features)",
+      "Trial / evaluation license"
+    ],
+    "section_map": ["license_grant"]
+  },
+  {
+    "id": "prohibited_actions",
+    "question": "What actions should be explicitly prohibited?",
+    "key": "prohibited_actions",
+    "type": "multi_select",
+    "required": true,
+    "options": [
+      "Reverse engineering or decompiling",
+      "Copying or redistribution",
+      "Creating derivative works",
+      "Sublicensing to third parties",
+      "Commercial use beyond licensed scope",
+      "Removing copyright notices",
+      "Using for illegal purposes",
+      "Automated scraping or data harvesting"
+    ],
+    "section_map": ["restrictions"]
+  },
+  {
+    "id": "user_data",
+    "question": "Does the software collect any user data?",
+    "key": "user_data",
+    "type": "boolean",
+    "required": true,
+    "section_map": ["restrictions", "disclaimer"]
+  },
+  {
+    "id": "automatic_updates",
+    "question": "Does the software update automatically?",
+    "key": "automatic_updates",
+    "type": "boolean",
+    "required": true,
+    "section_map": ["license_grant"]
+  },
+  {
+    "id": "governing_law_jurisdiction",
+    "question": "Which jurisdiction governs this EULA?",
+    "key": "governing_law_jurisdiction",
+    "type": "select",
+    "required": true,
+    "options": [
+      "Delaware, USA",
+      "California, USA",
+      "New York, USA",
+      "England and Wales, UK",
+      "Ireland (EU)",
+      "Singapore",
+      "India"
+    ],
+    "section_map": ["governing_law"]
+  },
+  {
+    "id": "contact_email",
+    "question": "Support / legal contact email?",
+    "key": "contact_email",
+    "type": "text",
+    "required": true,
+    "placeholder": "e.g. legal@yourcompany.com",
+    "section_map": ["contact"]
+  }
+]

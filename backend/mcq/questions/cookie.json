@@ -1,0 +1,100 @@
+[
+  {
+    "id": "company_name",
+    "question": "What is your company name?",
+    "key": "company_name",
+    "type": "text",
+    "required": true,
+    "placeholder": "e.g. Acme Technologies Inc.",
+    "section_map": ["introduction", "contact"]
+  },
+  {
+    "id": "website",
+    "question": "What is your website URL?",
+    "key": "website",
+    "type": "text",
+    "required": true,
+    "placeholder": "e.g. https://www.acme.com",
+    "section_map": ["introduction"]
+  },
+  {
+    "id": "cookie_types",
+    "question": "Which types of cookies does your site use?",
+    "key": "cookie_types",
+    "type": "multi_select",
+    "required": true,
+    "options": [
+      "Strictly necessary / essential cookies",
+      "Functional / preference cookies",
+      "Analytics / performance cookies",
+      "Marketing / advertising cookies",
+      "Social media / sharing cookies",
+      "Session cookies (temporary)",
+      "Persistent cookies (long-term)"
+    ],
+    "section_map": ["types_of_cookies", "cookie_usage"]
+  },
+  {
+    "id": "analytics_tools",
+    "question": "Which analytics tools do you use?",
+    "key": "analytics_tools",
+    "type": "multi_select",
+    "required": false,
+    "options": [
+      "Google Analytics",
+      "Google Tag Manager",
+      "Hotjar / Heatmaps",
+      "Mixpanel",
+      "Amplitude",
+      "Segment",
+      "Facebook Pixel",
+      "None"
+    ],
+    "section_map": ["third_party_cookies", "cookie_usage"]
+  },
+  {
+    "id": "advertising_cookies",
+    "question": "Do you serve targeted/behavioral advertising?",
+    "key": "advertising_cookies",
+    "type": "boolean",
+    "required": true,
+    "section_map": ["types_of_cookies", "managing_cookies"]
+  },
+  {
+    "id": "cookie_consent_tool",
+    "question": "Do you use a cookie consent / banner tool?",
+    "key": "cookie_consent_tool",
+    "type": "select",
+    "required": true,
+    "options": [
+      "Yes — cookie banner with accept/reject",
+      "Yes — full consent management platform (CMP)",
+      "No — implied consent only",
+      "Planning to implement one"
+    ],
+    "section_map": ["managing_cookies"]
+  },
+  {
+    "id": "region",
+    "question": "Where are your users located?",
+    "key": "region",
+    "type": "multi_select",
+    "required": true,
+    "options": [
+      "European Union (ePrivacy Directive applies)",
+      "United Kingdom",
+      "California USA (CCPA applies)",
+      "Global / Worldwide"
+    ],
+    "section_map": ["introduction", "managing_cookies"]
+  },
+  {
+    "id": "contact_email",
+    "question": "Contact email for cookie / privacy inquiries?",
+    "key": "contact_email",
+    "type": "text",
+    "required": true,
+    "placeholder": "e.g. privacy@yourcompany.com",
+    "section_map": ["contact"]
+  }
+]

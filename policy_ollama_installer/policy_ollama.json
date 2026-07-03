@@ -1,0 +1,12 @@
+{
+  "app_name": "Policy Ollama",
+  "version": "v1.0.0",
+  "install_dir": "",
+  "backend_dir": "",
+  "frontend_dir": "",
+  "backend_port": 8000,
+  "frontend_port": 5173,
+  "ollama_url": "http://localhost:11434",
+  "default_model": "qwen2.5:7b",
+  "venv_python": ""
+}

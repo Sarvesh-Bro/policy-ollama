@@ -1,0 +1,131 @@
+[
+  {
+    "id": "company_name",
+    "question": "What is your company name?",
+    "key": "company_name",
+    "type": "text",
+    "required": true,
+    "placeholder": "e.g. Acme Technologies Inc.",
+    "section_map": ["introduction", "contact"]
+  },
+  {
+    "id": "website",
+    "question": "What is your website URL?",
+    "key": "website",
+    "type": "text",
+    "required": true,
+    "placeholder": "e.g. https://www.acme.com",
+    "section_map": ["introduction"]
+  },
+  {
+    "id": "california_users",
+    "question": "Do you have users who are California residents?",
+    "key": "california_users",
+    "type": "boolean",
+    "required": true,
+    "section_map": ["introduction"]
+  },
+  {
+    "id": "annual_revenue",
+    "question": "Which threshold makes CCPA apply to your business?",
+    "key": "annual_revenue",
+    "type": "select",
+    "required": true,
+    "options": [
+      "Annual gross revenue over $25 million",
+      "Buy/sell/receive/share data of 100,000+ consumers",
+      "Derive 50%+ of annual revenue from selling consumer data",
+      "All of the above"
+    ],
+    "section_map": ["introduction"]
+  },
+  {
+    "id": "data_categories",
+    "question": "What categories of personal information do you collect? (CCPA categories)",
+    "key": "data_categories",
+    "type": "multi_select",
+    "required": true,
+    "options": [
+      "Identifiers (name, email, IP address, account ID)",
+      "Personal records (financial, medical, insurance)",
+      "Protected classifications (age, race, sex, religion)",
+      "Commercial information (purchase records, browsing history)",
+      "Biometric information",
+      "Internet/electronic activity (browsing, search history)",
+      "Geolocation data",
+      "Sensory data (audio, visual recordings)",
+      "Professional/employment information",
+      "Education information",
+      "Inferences drawn from above categories"
+    ],
+    "section_map": ["personal_information", "data_collection_disclosure"]
+  },
+  {
+    "id": "data_sold",
+    "question": "Do you sell or share personal information with third parties for advertising?",
+    "key": "data_sold",
+    "type": "boolean",
+    "required": true,
+    "section_map": ["opt_out", "data_collection_disclosure"]
+  },
+  {
+    "id": "sensitive_data",
+    "question": "Do you collect sensitive personal information?",
+    "key": "sensitive_data",
+    "type": "multi_select",
+    "required": false,
+    "options": [
+      "Social Security, passport, or driver's license numbers",
+      "Precise geolocation",
+      "Racial or ethnic origin",
+      "Religious beliefs",
+      "Genetic or biometric data",
+      "Health data",
+      "Sexual orientation or sex life",
+      "None of the above"
+    ],
+    "section_map": ["personal_information"]
+  },
+  {
+    "id": "opt_out_method",
+    "question": "How can consumers opt out of sale/sharing of their data?",
+    "key": "opt_out_method",
+    "type": "select",
+    "required": true,
+    "depends_on": {"key": "data_sold", "value": true},
+    "options": [
+      "Do Not Sell or Share My Personal Information link on website",
+      "Global Privacy Control (GPC) signal honored",
+      "Both GPC and opt-out link",
+      "Email request to privacy officer"
+    ],
+    "section_map": ["opt_out"]
+  },
+  {
+    "id": "contact_email",
+    "question": "Privacy contact email for CCPA requests?",
+    "key": "contact_email",
+    "type": "text",
+    "required": true,
+    "placeholder": "e.g. privacy@yourcompany.com",
+    "section_map": ["contact"]
+  },
+  {
+    "id": "toll_free",
+    "question": "Do you have a toll-free number for CCPA requests? (Enter or leave blank)",
+    "key": "toll_free",
+    "type": "text",
+    "required": false,
+    "placeholder": "e.g. 1-800-555-0123",
+    "section_map": ["contact"]
+  },
+  {
+    "id": "company_address",
+    "question": "Company registered address?",
+    "key": "company_address",
+    "type": "text",
+    "required": false,
+    "placeholder": "Full street address, City, State, ZIP",
+    "section_map": ["contact"]
+  }
+]

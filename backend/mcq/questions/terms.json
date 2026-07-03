@@ -1,0 +1,164 @@
+[
+  {
+    "id": "company_name",
+    "question": "What is your company or organization name?",
+    "key": "company_name",
+    "type": "text",
+    "required": true,
+    "placeholder": "e.g. Acme Technologies Inc.",
+    "section_map": ["introduction", "contact"]
+  },
+  {
+    "id": "website",
+    "question": "What is your website or app URL?",
+    "key": "website",
+    "type": "text",
+    "required": true,
+    "placeholder": "e.g. https://www.acme.com",
+    "section_map": ["introduction"]
+  },
+  {
+    "id": "service_type",
+    "question": "What type of service do you offer?",
+    "key": "service_type",
+    "type": "select",
+    "required": true,
+    "options": ["SaaS Platform", "E-commerce Store", "Mobile Application", "Marketplace", "Subscription Service", "Content / Media Platform", "Professional Services", "API / Developer Tool"],
+    "section_map": ["introduction", "usage_rules"]
+  },
+  {
+    "id": "minimum_age",
+    "question": "What is the minimum age to use your service?",
+    "key": "minimum_age",
+    "type": "select",
+    "required": true,
+    "options": ["13 years (COPPA minimum)", "16 years (GDPR default)", "18 years (adult only)", "No minimum age restriction"],
+    "section_map": ["acceptance"]
+  },
+  {
+    "id": "user_accounts",
+    "question": "Do users need to create an account?",
+    "key": "user_accounts",
+    "type": "boolean",
+    "required": true,
+    "section_map": ["usage_rules", "termination"]
+  },
+  {
+    "id": "prohibited_uses",
+    "question": "What uses are explicitly prohibited on your platform?",
+    "key": "prohibited_uses",
+    "type": "multi_select",
+    "required": true,
+    "options": [
+      "Illegal activities",
+      "Spam or unsolicited communications",
+      "Scraping or data harvesting",
+      "Reverse engineering the software",
+      "Sharing account credentials",
+      "Uploading malware or harmful code",
+      "Harassment or abusive behavior",
+      "Intellectual property infringement",
+      "Fraudulent transactions",
+      "Automated bots without permission"
+    ],
+    "section_map": ["usage_rules"]
+  },
+  {
+    "id": "user_content",
+    "question": "Can users upload or post content (UGC)?",
+    "key": "user_content",
+    "type": "boolean",
+    "required": true,
+    "section_map": ["intellectual_property", "usage_rules"]
+  },
+  {
+    "id": "subscription_model",
+    "question": "Do you have paid plans or subscriptions?",
+    "key": "subscription_model",
+    "type": "boolean",
+    "required": true,
+    "section_map": ["liabilities", "termination"]
+  },
+  {
+    "id": "refund_policy",
+    "question": "What is your refund policy?",
+    "key": "refund_policy",
+    "type": "select",
+    "required": false,
+    "depends_on": {"key": "subscription_model", "value": true},
+    "options": [
+      "No refunds (all sales final)",
+      "30-day money back guarantee",
+      "14-day refund window",
+      "Pro-rata refunds only",
+      "Refunds at sole discretion"
+    ],
+    "section_map": ["liabilities"]
+  },
+  {
+    "id": "governing_law_jurisdiction",
+    "question": "Which country/state law governs your terms?",
+    "key": "governing_law_jurisdiction",
+    "type": "select",
+    "required": true,
+    "options": [
+      "Delaware, USA",
+      "California, USA",
+      "New York, USA",
+      "England and Wales, UK",
+      "Ireland (EU)",
+      "Germany (EU)",
+      "Singapore",
+      "India",
+      "Australia (NSW)"
+    ],
+    "section_map": ["governing_law"]
+  },
+  {
+    "id": "dispute_resolution",
+    "question": "How will disputes be resolved?",
+    "key": "dispute_resolution",
+    "type": "select",
+    "required": true,
+    "options": [
+      "Binding arbitration",
+      "Courts in governing jurisdiction",
+      "Mediation first, then courts",
+      "Online dispute resolution platform"
+    ],
+    "section_map": ["governing_law"]
+  },
+  {
+    "id": "liability_cap",
+    "question": "What is the maximum liability limit for your company?",
+    "key": "liability_cap",
+    "type": "select",
+    "required": true,
+    "options": [
+      "Amount paid in last 12 months",
+      "$100 USD",
+      "$500 USD",
+      "$1,000 USD",
+      "To the fullest extent permitted by law"
+    ],
+    "section_map": ["liabilities"]
+  },
+  {
+    "id": "contact_email",
+    "question": "Legal contact email address?",
+    "key": "contact_email",
+    "type": "text",
+    "required": true,
+    "placeholder": "e.g. legal@yourcompany.com",
+    "section_map": ["contact"]
+  },
+  {
+    "id": "company_address",
+    "question": "Company registered address?",
+    "key": "company_address",
+    "type": "text",
+    "required": false,
+    "placeholder": "Full street address",
+    "section_map": ["contact"]
+  }
+]

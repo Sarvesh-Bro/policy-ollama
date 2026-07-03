@@ -1,0 +1,160 @@
+[
+  {
+    "id": "company_name",
+    "question": "What is your company or organization name?",
+    "key": "company_name",
+    "type": "text",
+    "required": true,
+    "placeholder": "e.g. Acme Technologies Ltd.",
+    "section_map": ["introduction", "data_controller", "contact"]
+  },
+  {
+    "id": "website",
+    "question": "What is your website URL?",
+    "key": "website",
+    "type": "text",
+    "required": true,
+    "placeholder": "e.g. https://www.acme.com",
+    "section_map": ["introduction"]
+  },
+  {
+    "id": "company_address",
+    "question": "Company registered address (required for GDPR)?",
+    "key": "company_address",
+    "type": "text",
+    "required": true,
+    "placeholder": "Full street address including country",
+    "section_map": ["data_controller", "contact"]
+  },
+  {
+    "id": "dpo_required",
+    "question": "Is a Data Protection Officer (DPO) required or appointed?",
+    "key": "dpo_required",
+    "type": "boolean",
+    "required": true,
+    "section_map": ["data_controller"]
+  },
+  {
+    "id": "dpo_contact",
+    "question": "DPO name and contact email (if applicable)",
+    "key": "dpo_contact",
+    "type": "text",
+    "required": false,
+    "depends_on": {"key": "dpo_required", "value": true},
+    "placeholder": "e.g. Jane Smith, dpo@yourcompany.com",
+    "section_map": ["data_controller", "contact"]
+  },
+  {
+    "id": "lawful_bases",
+    "question": "Which lawful bases apply to your data processing? (Article 6)",
+    "key": "lawful_bases",
+    "type": "multi_select",
+    "required": true,
+    "options": [
+      "Consent (Article 6(1)(a))",
+      "Contract performance (Article 6(1)(b))",
+      "Legal obligation (Article 6(1)(c))",
+      "Vital interests (Article 6(1)(d))",
+      "Legitimate interests (Article 6(1)(f))"
+    ],
+    "section_map": ["lawful_basis"]
+  },
+  {
+    "id": "special_categories",
+    "question": "Do you process any special category data? (Article 9)",
+    "key": "special_categories",
+    "type": "multi_select",
+    "required": true,
+    "options": [
+      "Health or medical data",
+      "Racial or ethnic origin",
+      "Political opinions",
+      "Religious beliefs",
+      "Biometric data",
+      "Genetic data",
+      "None of the above"
+    ],
+    "section_map": ["data_collection", "lawful_basis"]
+  },
+  {
+    "id": "data_types",
+    "question": "What personal data do you process?",
+    "key": "data_types",
+    "type": "multi_select",
+    "required": true,
+    "options": [
+      "Name and contact details",
+      "Financial information",
+      "IP addresses and device data",
+      "Location data",
+      "Behavioral / usage data",
+      "Communications data"
+    ],
+    "section_map": ["data_collection"]
+  },
+  {
+    "id": "international_transfers",
+    "question": "Do you transfer data outside the EEA (European Economic Area)?",
+    "key": "international_transfers",
+    "type": "boolean",
+    "required": true,
+    "section_map": ["data_transfers"]
+  },
+  {
+    "id": "transfer_mechanism",
+    "question": "What safeguard is used for international transfers?",
+    "key": "transfer_mechanism",
+    "type": "select",
+    "required": false,
+    "depends_on": {"key": "international_transfers", "value": true},
+    "options": [
+      "Standard Contractual Clauses (SCCs)",
+      "Adequacy decision by EU Commission",
+      "Binding Corporate Rules (BCRs)",
+      "Explicit consent of data subjects"
+    ],
+    "section_map": ["data_transfers"]
+  },
+  {
+    "id": "retention_period",
+    "question": "What is your data retention period?",
+    "key": "retention_period",
+    "type": "select",
+    "required": true,
+    "options": [
+      "Duration of contract only",
+      "1 year after last interaction",
+      "3 years",
+      "5 years",
+      "7 years (legal/tax requirement)",
+      "Defined per data category"
+    ],
+    "section_map": ["retention_periods"]
+  },
+  {
+    "id": "supervisory_authority",
+    "question": "Which supervisory authority has jurisdiction over your company?",
+    "key": "supervisory_authority",
+    "type": "select",
+    "required": true,
+    "options": [
+      "ICO (UK)",
+      "CNIL (France)",
+      "BfDI (Germany)",
+      "DPC (Ireland)",
+      "AEPD (Spain)",
+      "Garante (Italy)",
+      "Other EU DPA"
+    ],
+    "section_map": ["supervisory_authority"]
+  },
+  {
+    "id": "contact_email",
+    "question": "Privacy / GDPR contact email?",
+    "key": "contact_email",
+    "type": "text",
+    "required": true,
+    "placeholder": "e.g. gdpr@yourcompany.com",
+    "section_map": ["contact"]
+  }
+]

@@ -1,0 +1,259 @@
+[
+  {
+    "id": "company_name",
+    "question": "What is your company or organization name?",
+    "key": "company_name",
+    "type": "text",
+    "required": true,
+    "placeholder": "e.g. Acme Technologies Inc.",
+    "section_map": ["introduction", "contact"]
+  },
+  {
+    "id": "website",
+    "question": "What is your website or app URL?",
+    "key": "website",
+    "type": "text",
+    "required": true,
+    "placeholder": "e.g. https://www.acme.com",
+    "section_map": ["introduction"]
+  },
+  {
+    "id": "business_type",
+    "question": "What type of business are you?",
+    "key": "business_type",
+    "type": "select",
+    "required": true,
+    "options": ["SaaS / Software", "E-commerce", "Mobile App", "Healthcare", "Finance / Fintech", "Education", "Media / Blog", "Marketplace", "Startup", "Enterprise", "Non-profit"],
+    "section_map": ["introduction", "data_collection"]
+  },
+  {
+    "id": "data_types",
+    "question": "What personal data do you collect from users?",
+    "key": "data_types",
+    "type": "multi_select",
+    "required": true,
+    "options": [
+      "Full name",
+      "Email address",
+      "Phone number",
+      "Physical address",
+      "Date of birth",
+      "IP address",
+      "Location / GPS data",
+      "Payment card details",
+      "Bank account details",
+      "Government ID / Passport",
+      "Health / Medical data",
+      "Biometric data",
+      "Device identifiers",
+      "Browser / Usage data",
+      "Social media profiles",
+      "Photos / Videos"
+    ],
+    "section_map": ["data_collection", "data_security"]
+  },
+  {
+    "id": "collection_methods",
+    "question": "How do you collect this data?",
+    "key": "collection_methods",
+    "type": "multi_select",
+    "required": true,
+    "options": [
+      "Account registration forms",
+      "Checkout / payment forms",
+      "Contact / enquiry forms",
+      "Cookies and tracking pixels",
+      "Analytics tools (Google Analytics etc.)",
+      "Newsletter sign-up",
+      "User-generated content",
+      "Third-party integrations",
+      "Mobile app permissions",
+      "Surveys / questionnaires"
+    ],
+    "section_map": ["data_collection", "cookies"]
+  },
+  {
+    "id": "data_purposes",
+    "question": "Why do you collect and use this data?",
+    "key": "data_purposes",
+    "type": "multi_select",
+    "required": true,
+    "options": [
+      "Delivering the service / product",
+      "User account management",
+      "Processing payments",
+      "Sending transactional emails",
+      "Marketing and promotional emails",
+      "Analytics and product improvement",
+      "Customer support",
+      "Legal and regulatory compliance",
+      "Fraud prevention and security",
+      "Personalization of experience"
+    ],
+    "section_map": ["data_usage"]
+  },
+  {
+    "id": "uses_cookies",
+    "question": "Does your website or app use cookies or tracking technologies?",
+    "key": "uses_cookies",
+    "type": "boolean",
+    "required": true,
+    "section_map": ["cookies"]
+  },
+  {
+    "id": "cookie_types",
+    "question": "What types of cookies do you use?",
+    "key": "cookie_types",
+    "type": "multi_select",
+    "required": false,
+    "depends_on": {"key": "uses_cookies", "value": true},
+    "options": [
+      "Strictly necessary cookies",
+      "Functional / preference cookies",
+      "Analytics / performance cookies",
+      "Marketing / advertising cookies",
+      "Social media cookies"
+    ],
+    "section_map": ["cookies"]
+  },
+  {
+    "id": "third_party_sharing",
+    "question": "Do you share user data with third parties?",
+    "key": "third_party_sharing",
+    "type": "boolean",
+    "required": true,
+    "section_map": ["third_party_sharing"]
+  },
+  {
+    "id": "third_party_types",
+    "question": "Which types of third parties do you share data with?",
+    "key": "third_party_types",
+    "type": "multi_select",
+    "required": false,
+    "depends_on": {"key": "third_party_sharing", "value": true},
+    "options": [
+      "Payment processors (Stripe, PayPal, etc.)",
+      "Cloud hosting providers (AWS, GCP, Azure)",
+      "Analytics providers (Google Analytics, Mixpanel)",
+      "Email marketing platforms (Mailchimp, SendGrid)",
+      "CRM platforms (Salesforce, HubSpot)",
+      "Advertising networks (Google Ads, Meta)",
+      "Customer support tools (Zendesk, Intercom)",
+      "Fraud prevention services",
+      "Legal / compliance services"
+    ],
+    "section_map": ["third_party_sharing"]
+  },
+  {
+    "id": "data_sold",
+    "question": "Do you sell or rent user data to third parties?",
+    "key": "data_sold",
+    "type": "boolean",
+    "required": true,
+    "section_map": ["third_party_sharing", "user_rights"]
+  },
+  {
+    "id": "region",
+    "question": "Where are your primary users located?",
+    "key": "region",
+    "type": "multi_select",
+    "required": true,
+    "options": [
+      "European Union (GDPR applies)",
+      "United Kingdom",
+      "United States",
+      "California, USA (CCPA applies)",
+      "Canada",
+      "India",
+      "Australia",
+      "Global / Worldwide"
+    ],
+    "section_map": ["introduction", "user_rights", "data_collection"]
+  },
+  {
+    "id": "gdpr_required",
+    "question": "Do you need GDPR compliance? (Required if you have EU users)",
+    "key": "gdpr_required",
+    "type": "boolean",
+    "required": false,
+    "section_map": ["user_rights", "data_transfers"]
+  },
+  {
+    "id": "ccpa_required",
+    "question": "Do you need CCPA compliance? (Required if you have California users)",
+    "key": "ccpa_required",
+    "type": "boolean",
+    "required": false,
+    "section_map": ["user_rights"]
+  },
+  {
+    "id": "dpo_contact",
+    "question": "Do you have a Data Protection Officer (DPO)?",
+    "key": "dpo_contact",
+    "type": "text",
+    "required": false,
+    "placeholder": "DPO email or 'Not applicable'",
+    "section_map": ["contact", "data_collection"]
+  },
+  {
+    "id": "retention_period",
+    "question": "How long do you retain user data?",
+    "key": "retention_period",
+    "type": "select",
+    "required": true,
+    "options": [
+      "Until account deletion",
+      "1 year after last activity",
+      "2 years after last activity",
+      "5 years (legal/financial requirement)",
+      "7 years (legal/financial requirement)",
+      "Indefinitely (with user consent)"
+    ],
+    "section_map": ["data_retention"]
+  },
+  {
+    "id": "security_measures",
+    "question": "What security measures do you have in place?",
+    "key": "security_measures",
+    "type": "multi_select",
+    "required": true,
+    "options": [
+      "SSL / TLS encryption in transit",
+      "Encryption at rest",
+      "Two-factor authentication (2FA)",
+      "Access controls and role-based permissions",
+      "Regular security audits",
+      "Penetration testing",
+      "Incident response plan",
+      "Employee security training",
+      "SOC 2 / ISO 27001 certified"
+    ],
+    "section_map": ["data_security"]
+  },
+  {
+    "id": "contact_email",
+    "question": "What email address should users contact for privacy matters?",
+    "key": "contact_email",
+    "type": "text",
+    "required": true,
+    "placeholder": "e.g. privacy@yourcompany.com",
+    "section_map": ["contact"]
+  },
+  {
+    "id": "company_address",
+    "question": "What is your company's registered address?",
+    "key": "company_address",
+    "type": "text",
+    "required": false,
+    "placeholder": "e.g. 123 Main St, San Francisco, CA 94105, USA",
+    "section_map": ["contact"]
+  },
+  {
+    "id": "minors",
+    "question": "Does your service collect data from users under 18?",
+    "key": "minors",
+    "type": "boolean",
+    "required": true,
+    "section_map": ["data_collection", "user_rights"]
+  }
+]
